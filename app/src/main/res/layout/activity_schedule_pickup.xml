@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/white">
+
+    <!-- Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="16dp"
+        android:background="@color/primary_green">
+
+        <ImageButton
+            android:id="@+id/btn_back"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:src="@drawable/ic_back"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Back" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Schedule Pickup"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="@color/white"
+            android:layout_marginLeft="16dp" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- Waste Type Selection -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Select Waste Type"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="@color/text_dark"
+                android:marginBottom="12dp" />
+
+            <RadioGroup
+                android:id="@+id/rg_waste_type"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <RadioButton
+                    android:id="@+id/rb_organic"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Organic Waste"
+                    android:textSize="14sp"
+                    android:padding="12dp" />
+
+                <RadioButton
+                    android:id="@+id/rb_recyclable"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Recyclable Materials"
+                    android:textSize="14sp"
+                    android:padding="12dp" />
+
+                <RadioButton
+                    android:id="@+id/rb_inert"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Inert Waste"
+                    android:textSize="14sp"
+                    android:padding="12dp" />
+
+                <RadioButton
+                    android:id="@+id/rb_hazardous"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Hazardous Waste"
+                    android:textSize="14sp"
+                    android:padding="12dp" />
+            </RadioGroup>
+
+            <!-- Date Selection -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Select Date"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="@color/text_dark"
+                android:marginTop="24dp"
+                android:marginBottom="12dp" />
+
+            <EditText
+                android:id="@+id/et_date"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:hint="DD/MM/YYYY"
+                android:inputType="date"
+                android:padding="12dp"
+                android:background="@drawable/edit_text_background" />
+
+            <!-- Time Selection -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Select Time Slot"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="@color/text_dark"
+                android:marginTop="24dp"
+                android:marginBottom="12dp" />
+
+            <Spinner
+                android:id="@+id/spinner_time"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:background="@drawable/spinner_background" />
+
+            <!-- Additional Notes -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Additional Notes (Optional)"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="@color/text_dark"
+                android:marginTop="24dp"
+                android:marginBottom="12dp" />
+
+            <EditText
+                android:id="@+id/et_notes"
+                android:layout_width="match_parent"
+                android:layout_height="100dp"
+                android:hint="Any special instructions?"
+                android:inputType="textMultiLine"
+                android:gravity="top"
+                android:padding="12dp"
+                android:background="@drawable/edit_text_background" />
+
+            <!-- Schedule Button -->
+            <Button
+                android:id="@+id/btn_confirm_schedule"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="Confirm Pickup Schedule"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:background="@color/primary_green"
+                android:textColor="@color/white"
+                android:marginTop="32dp" />
+
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>

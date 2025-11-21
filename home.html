@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proposal - Talanta Arts Foundation</title>
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            line-height: 1.6;
+            color: #000;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .page {
+            background-color: #fff;
+            width: 100%;
+            max-width: 800px;
+            padding: 40px 50px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            min-height: 1000px;
+            position: relative;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 2px solid #333;
+            padding-bottom: 20px;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+        .header h2 {
+            margin: 5px 0;
+            font-size: 18px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        .address-block {
+            font-size: 12px;
+            margin-top: 10px;
+        }
+        .ref-block {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        .recipient {
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        .subject {
+            font-weight: bold;
+            text-decoration: underline;
+            text-align: center;
+            margin: 20px 0;
+        }
+        .content {
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+        
+        /* Budget Item Styling */
+        .budget-section {
+            margin-top: 30px;
+        }
+        .item-block {
+            margin-bottom: 25px;
+            page-break-inside: avoid; /* Keeps blocks together when printing */
+        }
+        .item-title {
+            font-weight: bold;
+            text-decoration: underline;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+        .category-title {
+            font-weight: bold;
+            font-style: italic;
+            margin-top: 5px;
+            font-size: 13px;
+        }
+        .line-item {
+            display: flex;
+            justify-content: space-between;
+            padding-left: 20px;
+            margin-bottom: 2px;
+        }
+        .dots {
+            flex-grow: 1;
+            border-bottom: 1px dotted #999;
+            margin: 0 10px;
+            position: relative;
+            top: -5px;
+        }
+        .subtotal {
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            margin-top: 5px;
+            padding-top: 5px;
+            border-top: 1px solid #ccc;
+            padding-left: 20px;
+        }
+        .grand-total {
+            margin-top: 40px;
+            border-top: 3px double #000;
+            border-bottom: 3px double #000;
+            padding: 10px 0;
+            display: flex;
+            justify-content: space-between;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .signature {
+            margin-top: 50px;
+        }
+        .signature p {
+            margin: 5px 0;
+        }
+
+        /* Action Bar for Download/Print */
+        .action-bar {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999; /* Increased Z-Index to ensure it's on top */
+        }
+        .btn {
+            background-color: #333;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: sans-serif;
+            font-size: 14px;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+        .btn:hover {
+            background-color: #555;
+            transform: translateY(-1px);
+        }
+        .btn:active {
+            transform: translateY(1px);
+        }
+        
+        @media print {
+            body {
+                background-color: #fff;
+                padding: 0;
+            }
+            .page {
+                box-shadow: none;
+                width: 100%;
+                max-width: 100%;
+                padding: 0;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="action-bar no-print">
+    <button id="printBtn" type="button" class="btn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/>
+            <path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z"/>
+        </svg>
+        Download PDF / Print
+    </button>
+</div>
+
+<div class="page">
+    <div class="header">
+        <h1>Talanta Arts Foundation</h1>
+        <h2>Proposal</h2>
+        <div class="address-block">
+            RIADHA HOUSE, AERODROME ROAD, SUITE 21<br>
+            P.O. BOX 61170 – 00100 NAIROBI<br>
+            TEL: +254 706 584 127 | Email: lastainbic@gmail.com
+        </div>
+    </div>
+
+    <div class="ref-block">
+        <div>Your Ref: ...................................</div>
+        <div>Our Ref: 1/TAF/0110/2025</div>
+        <div>Date: ...................................</div>
+    </div>
+
+    <div class="recipient">
+        THE DEAN,<br>
+        MASAI NATIONAL POLYTECHNIC,<br>
+        P.O. Box 125-01100,<br>
+        Kajiado, Kenya
+    </div>
+
+    <div class="content">
+        Dear Madam,
+    </div>
+
+    <div class="subject">
+        RE: PROPOSAL KENYA NATIONAL DRAMA FESTIVAL TRAINING 2026
+    </div>
+
+    <div class="content">
+        <p>Talanta Arts Foundation offers a wide range of drama and Music related services to schools and colleges. These services include but are not limited to the production of Stage Plays, Screen Plays, Stage Narratives, Screen Narratives, Cultural and Modern Dances.</p>
+    </div>
+
+    <div class="budget-section">
+        
+        <!-- Item 1 -->
+        <div class="item-block">
+            <div class="item-title">TO MAASAI TTI PLAY</div>
+            
+            <div class="category-title">PRE-PRODUCTION</div>
+            <div class="line-item">
+                <span>Storyboard & Script</span>
+            </div>
+            <div class="subtotal">
+                <span>Subtotal</span>
+                <span>Ksh. 50,000</span>
+            </div>
+
+            <div class="category-title">PRODUCTION</div>
+            <div class="line-item">
+                <span>Directing</span>
+            </div>
+            <div class="subtotal">
+                <span>Subtotal</span>
+                <span>Ksh. 70,000</span>
+            </div>
+
+            <div class="subtotal" style="border-top: 2px solid #000; margin-top: 10px;">
+                <span>Total</span>
+                <span>Ksh. 120,000</span>
+            </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="item-block">
+            <div class="item-title">CCD</div>
+            
+            <div class="category-title">PRE-PRODUCTION</div>
+            <div class="line-item">
+                <span>Storyboard & Script</span>
+            </div>
+            <div class="subtotal">
+                <span>Subtotal</span>
+                <span>Ksh. 50,000</span>
+            </div>
+
+            <div class="category-title">PRODUCTION</div>
+            <div class="line-item">
+                <span>Directing</span>
+            </div>
+            <div class="subtotal">
+                <span>Subtotal</span>
+                <span>Ksh. 70,000</span>
+            </div>
+
+            <div class="subtotal" style="border-top: 2px solid #000; margin-top: 10px;">
+                <span>Total</span>
+                <span>Ksh. 120,000</span>
+            </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="item-block">
+            <div class="item-title">CHORAL VERSE</div>
+            
+            <div class="category-title">PRE-PRODUCTION</div>
+            <div class="line-item">
+                <span>Storyboard & Script</span>
+            </div>
+            <div class="subtotal">
+                <span>Subtotal</span>
+                <span>Ksh. 50,000</span>
+            </div>
+
+            <div class="category-title">PRODUCTION</div>
+            <div class="line-item">
+                <span>Directing</span>
+            </div>
+            <div class="subtotal">
+                <span>Subtotal</span>
+                <span>Ksh. 70,000</span>
+            </div>
+
+            <div class="subtotal" style="border-top: 2px solid #000; margin-top: 10px;">
+                <span>Total</span>
+                <span>Ksh. 120,000</span>
+            </div>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="item-block">
+            <div class="item-title">NARRATIVE</div>
+            
+            <div class="category-title">PRE-PRODUCTION</div>
+            <div class="line-item">
+                <span>Storyboard & Script</span>
+            </div>
+            <div class="subtotal">
+                <span>Subtotal</span>
+                <span>Ksh. 20,000</span>
+            </div>
+
+            <div class="category-title">PRODUCTION</div>
+            <div class="line-item">
+                <span>Directing</span>
+            </div>
+            <div class="subtotal">
+                <span>Subtotal</span>
+                <span>Ksh. 30,000</span>
+            </div>
+
+            <div class="subtotal" style="border-top: 2px solid #000; margin-top: 10px;">
+                <span>Total</span>
+                <span>Ksh. 50,000</span>
+            </div>
+        </div>
+
+        <!-- Item 5 -->
+        <div class="item-block">
+            <div class="item-title">BROADCAST</div>
+            
+            <div class="category-title">PRE-PRODUCTION</div>
+            <div class="line-item">
+                <span>Storyboard & Script</span>
+            </div>
+            <div class="subtotal">
+                <span>Subtotal</span>
+                <span>Ksh. 30,000</span>
+            </div>
+
+            <div class="category-title">PRODUCTION</div>
+            <div class="line-item">
+                <span>Directing</span>
+            </div>
+            <div class="subtotal">
+                <span>Subtotal</span>
+                <span>Ksh. 40,000</span>
+            </div>
+
+            <div class="subtotal" style="border-top: 2px solid #000; margin-top: 10px;">
+                <span>Total</span>
+                <span>Ksh. 70,000</span>
+            </div>
+        </div>
+
+        <!-- Item 6 -->
+        <div class="item-block">
+            <div class="item-title">MIME</div>
+            
+            <div class="category-title">PRE-PRODUCTION</div>
+            <div class="line-item">
+                <span>Storyboard & Script</span>
+            </div>
+            <div class="subtotal">
+                <span>Subtotal</span>
+                <span>Ksh. 10,000</span>
+            </div>
+
+            <div class="category-title">PRODUCTION</div>
+            <div class="line-item">
+                <span>Directing</span>
+            </div>
+            <div class="subtotal">
+                <span>Subtotal</span>
+                <span>Ksh. 10,000</span>
+            </div>
+
+            <div class="subtotal" style="border-top: 2px solid #000; margin-top: 10px;">
+                <span>Total</span>
+                <span>Ksh. 20,000</span>
+            </div>
+        </div>
+
+        <!-- Item 7 -->
+        <div class="item-block">
+            <div class="item-title">STAND UP COMEDY</div>
+            
+            <div class="category-title">PRE-PRODUCTION</div>
+            <div class="line-item">
+                <span>Storyboard & Script</span>
+            </div>
+            <div class="subtotal">
+                <span>Subtotal</span>
+                <span>Ksh. 10,000</span>
+            </div>
+
+            <div class="category-title">PRODUCTION</div>
+            <div class="line-item">
+                <span>Directing</span>
+            </div>
+            <div class="subtotal">
+                <span>Subtotal</span>
+                <span>Ksh. 10,000</span>
+            </div>
+
+            <div class="subtotal" style="border-top: 2px solid #000; margin-top: 10px;">
+                <span>Total</span>
+                <span>Ksh. 20,000</span>
+            </div>
+        </div>
+
+        <!-- Item 8 -->
+        <div class="item-block">
+            <div class="item-title">SOLO VERSE</div>
+            
+            <div class="category-title">PRE-PRODUCTION</div>
+            <div class="line-item">
+                <span>Storyboard & Script</span>
+            </div>
+            <div class="subtotal">
+                <span>Subtotal</span>
+                <span>Ksh. 20,000</span>
+            </div>
+
+            <div class="category-title">PRODUCTION</div>
+            <div class="line-item">
+                <span>Directing</span>
+            </div>
+            <div class="subtotal">
+                <span>Subtotal</span>
+                <span>Ksh. 30,000</span>
+            </div>
+
+            <div class="subtotal" style="border-top: 2px solid #000; margin-top: 10px;">
+                <span>Total</span>
+                <span>Ksh. 50,000</span>
+            </div>
+        </div>
+
+        <!-- Item 9 -->
+        <div class="item-block">
+            <div class="item-title">DOCUMENTARY</div>
+            
+            <div class="category-title">PRE-PRODUCTION</div>
+            <div class="line-item">
+                <span>Storyboard & Script</span>
+            </div>
+            <div class="subtotal">
+                <span>Subtotal</span>
+                <span>Ksh. 20,000</span>
+            </div>
+
+            <div class="category-title">PRODUCTION</div>
+            <div class="line-item">
+                <span>Directing</span>
+            </div>
+            <div class="line-item">
+                <span>Filming</span>
+            </div>
+            <div class="subtotal">
+                <span>Subtotal</span>
+                <span>Ksh. 60,000</span>
+            </div>
+
+            <div class="subtotal" style="border-top: 2px solid #000; margin-top: 10px;">
+                <span>Total</span>
+                <span>Ksh. 80,000</span>
+            </div>
+        </div>
+
+        <!-- Item 10 -->
+        <div class="item-block">
+            <div class="item-title">SHORT FILM</div>
+            
+            <div class="category-title">PRE-PRODUCTION</div>
+            <div class="line-item">
+                <span>Storyboard & Script</span>
+            </div>
+            <div class="subtotal">
+                <span>Subtotal</span>
+                <span>Ksh. 20,000</span>
+            </div>
+
+            <div class="category-title">PRODUCTION</div>
+            <div class="line-item">
+                <span>Directing</span>
+            </div>
+            <div class="line-item">
+                <span>Filming</span>
+            </div>
+            <div class="subtotal">
+                <span>Subtotal</span>
+                <span>Ksh. 40,000</span>
+            </div>
+
+            <div class="subtotal" style="border-top: 2px solid #000; margin-top: 10px;">
+                <span>Total</span>
+                <span>Ksh. 60,000</span>
+            </div>
+        </div>
+
+        <!-- Item 11 -->
+        <div class="item-block">
+            <div class="item-title">FEATURE FILM</div>
+            
+            <div class="category-title">PRE-PRODUCTION</div>
+            <div class="line-item">
+                <span>Storyboard & Script</span>
+            </div>
+            <div class="subtotal">
+                <span>Subtotal</span>
+                <span>Ksh. 20,000</span>
+            </div>
+
+            <div class="category-title">PRODUCTION</div>
+            <div class="line-item">
+                <span>Directing</span>
+            </div>
+            <div class="line-item">
+                <span>Filming</span>
+            </div>
+            <div class="subtotal">
+                <span>Subtotal</span>
+                <span>Ksh. 60,000</span>
+            </div>
+
+            <div class="subtotal" style="border-top: 2px solid #000; margin-top: 10px;">
+                <span>Total</span>
+                <span>Ksh. 80,000</span>
+            </div>
+        </div>
+
+        <div class="grand-total">
+            <span>GRAND TOTAL</span>
+            <span>Ksh. 790,000</span>
+        </div>
+
+    </div>
+
+    <div class="content" style="margin-top: 40px;">
+        Looking forward to working with you.
+    </div>
+
+    <div class="signature">
+        <p>Yours faithfully,</p>
+        <br><br>
+        <p>__________________________</p>
+        <p><strong>THADEUS WAWIRE MAKOKHA</strong></p>
+    </div>
+</div>
+
+<script>
+    document.getElementById('printBtn').addEventListener('click', function() {
+        try {
+            window.print();
+        } catch (e) {
+            alert('The print function is not supported in this view. Please press Ctrl+P (or Cmd+P) on your keyboard.');
+        }
+    });
+</script>
+
+</body>
+</html>
